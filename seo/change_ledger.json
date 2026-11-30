@@ -94,15 +94,15 @@
     {
       "id": "2026-11-24-sitemap-lastmod-systems-library",
       "proposed_on": "2026-11-24",
-      "pr_url": null,
-      "status": "proposed",
-      "merged_on": null,
+      "pr_url": "https://github.com/vikabaranecz-ui/wat-agancy-web/pull/34",
+      "status": "merged",
+      "merged_on": "2026-11-25",
       "url": [
         "https://www.watagencybelgium.be/systems-library/"
       ],
       "queries": [],
       "gap_type": "technical/indexation: inaccurate sitemap lastmod for a sitemap URL that Google reports as 'URL is unknown to Google'",
-      "evidence_source_and_window": "Authenticated WAT GSC URL Inspection collected 2026-11-24 (systems-library: URL is unknown to Google, no lastCrawlTime, no sitemap association); live workflow fetch 2026-11-24T18:31Z (HTTP 200 first hop, self-canonical, no robots meta); PR #29 diff (merge 9da9dcd) changed systems-library/index.html on 2026-11-17 while sitemap.xml kept lastmod 2026-11-08.",
+      "evidence_source_and_window": "Authenticated WAT GSC URL Inspection collected 2026-11-24 (systems-library: URL is unknown to Google, no lastCrawlTime, no sitemap association); live workflow fetch 2026-11-24T18:31Z (HTTP 200 first hop, self-canonical, no robots meta); PR #29 diff (merge 9da9dcd) changed systems-library/index.html on 2026-11-17 while sitemap.xml kept lastmod 2026-11-08.; PR #34 merged 2026-11-25T09:24Z (merge 4b3f90c). Interim GSC URL Inspection 2026-11-30 (not the measure_on result): systems-library moved from \"URL is unknown to Google\" to \"Discovered - currently not indexed\" with sitemap association, still no lastCrawlTime. Correlation only, not proof that the lastmod change caused it.",
       "baseline": {
         "systems_library_coverage": "URL is unknown to Google",
         "last_crawl_time": null,
