@@ -34,4 +34,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.watagencybelgium.be/sectoren/bouwbedrijven/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
 </urlset>
