@@ -3,14 +3,14 @@ name: WAT Agency — Dedicated Weekly SEO Claude
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 8 * * 1"
+    # GitHub can delay scheduled starts by many hours. Three Monday slots;
+    # the weekly report gate makes later slots no-ops once one has run.
+    # No Tuesday slot: all SEO work and notifications stay on Monday.
+    - cron: "35 0 * * 1"
       timezone: "Europe/Brussels"
-    # GitHub scheduled events can be delayed or skipped. Redundant Monday
-    # and Tuesday triggers are idempotent: the existing weekly issue gate
-    # skips work already delivered on Monday.
-    - cron: "0 12 * * 1"
+    - cron: "35 6 * * 1"
       timezone: "Europe/Brussels"
-    - cron: "0 8 * * 2"
+    - cron: "35 12 * * 1"
       timezone: "Europe/Brussels"
 
 concurrency:
@@ -60,8 +60,13 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Europe/Brussels date +%u)" != "1" ]; then
+            echo "::notice::Scheduled start was delayed past Monday (Brussels); skipping so all SEO work stays on Monday."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           TODAY="$(TZ=Europe/Brussels date +%F)"
-          # Treat all Monday/Tuesday retries as the same reporting week.
+          # Treat all Monday retries as the same reporting week.
           TODAY="$(python3 -c 'from datetime import datetime,timedelta; from zoneinfo import ZoneInfo; d=datetime.now(ZoneInfo("Europe/Brussels")).date(); print(d-timedelta(days=d.weekday()))')"
           EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --search "SEO Weekly — ${TODAY} in:title" --json title --jq '[.[] | select(.title | contains("BLOCKED") | not)] | length' --limit 20)"
           if [ "$EXISTING" != "0" ]; then
