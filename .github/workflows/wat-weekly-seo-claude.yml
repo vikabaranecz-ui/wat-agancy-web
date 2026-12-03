@@ -5,7 +5,7 @@ on:
   schedule:
     # GitHub can delay scheduled starts by many hours. Three Monday slots;
     # the weekly report gate makes later slots no-ops once one has run.
-    # No Tuesday slot: all SEO work and notifications stay on Monday.
+    # Primary trigger: Google Cloud Scheduler -> workflow_dispatch (on time). These are backups.
     - cron: "35 0 * * 1"
       timezone: "Europe/Brussels"
     - cron: "35 6 * * 1"
@@ -60,13 +60,8 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Europe/Brussels date +%u)" != "1" ]; then
-            echo "::notice::Scheduled start was delayed past Monday (Brussels); skipping so all SEO work stays on Monday."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           TODAY="$(TZ=Europe/Brussels date +%F)"
-          # Treat all Monday retries as the same reporting week.
+          # Treat all retries in the same week as the same reporting week.
           TODAY="$(python3 -c 'from datetime import datetime,timedelta; from zoneinfo import ZoneInfo; d=datetime.now(ZoneInfo("Europe/Brussels")).date(); print(d-timedelta(days=d.weekday()))')"
           EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --search "SEO Weekly — ${TODAY} in:title" --json title --jq '[.[] | select(.title | contains("BLOCKED") | not)] | length' --limit 20)"
           if [ "$EXISTING" != "0" ]; then
