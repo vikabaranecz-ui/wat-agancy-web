@@ -36,7 +36,37 @@
       },
       "expected_effect": "Clarify www English canonical. Subsequent evidence showed Google preferred apex /; PR #29 changes root language architecture and issue #28 tracks apex redirect, so don't judge PR #10 independently as a successful repair.",
       "measure_on": "2026-12-06",
-      "result": null
+      "result": {
+        "measured_on": "2026-12-07",
+        "source": "Authenticated WAT GSC (sc-domain:watagencybelgium.be) Search Analytics 2026-11-07..2026-12-04 vs 2026-10-10..2026-11-06, plus URL Inspection indexed version collected 2026-12-07",
+        "www_root": {
+          "coverage_state": "Submitted and indexed",
+          "google_canonical": "https://www.watagencybelgium.be/",
+          "last_crawl_time": "2026-11-27T12:24:21Z",
+          "impressions": 26,
+          "clicks": 0,
+          "ctr": 0,
+          "position": 7.58
+        },
+        "www_en": {
+          "coverage_state": "Submitted and indexed",
+          "google_canonical": "https://www.watagencybelgium.be/en/",
+          "last_crawl_time": "2026-11-21T14:03:03Z",
+          "impressions": 184,
+          "clicks": 0,
+          "ctr": 0,
+          "position": 7.93
+        },
+        "apex_root": {
+          "coverage_state": "Page with redirect",
+          "google_canonical": "https://www.watagencybelgium.be/",
+          "impressions": 12,
+          "live_first_hop": "307 (issue #28 still open)"
+        },
+        "previous_window_page_rows": "UNKNOWN - collector did not supply previous-window page rows; previous-window query rows: 2 (3 impressions total)",
+        "verdict": "improved",
+        "verdict_scope": "Canonical/indexing state only: both www URLs moved from redirect/duplicate-of-apex to indexed self-canonical, and Google now consolidates apex to www. Not independently attributable to PR #10, because PR #29 (2026-11-17) changed the same URLs inside the window. No rank, click or lead effect is claimed; 159 of the 184 /en/ impressions are the ambiguous single-word query 'wat'."
+      }
     },
     {
       "id": "2026-11-17-pr29-nl-be-root-architecture",
@@ -94,15 +124,15 @@
     {
       "id": "2026-11-24-sitemap-lastmod-systems-library",
       "proposed_on": "2026-11-24",
-      "pr_url": null,
-      "status": "proposed",
-      "merged_on": null,
+      "pr_url": "https://github.com/vikabaranecz-ui/wat-agancy-web/pull/34",
+      "status": "merged",
+      "merged_on": "2026-11-25",
       "url": [
         "https://www.watagencybelgium.be/systems-library/"
       ],
       "queries": [],
       "gap_type": "technical/indexation: inaccurate sitemap lastmod for a sitemap URL that Google reports as 'URL is unknown to Google'",
-      "evidence_source_and_window": "Authenticated WAT GSC URL Inspection collected 2026-11-24 (systems-library: URL is unknown to Google, no lastCrawlTime, no sitemap association); live workflow fetch 2026-11-24T18:31Z (HTTP 200 first hop, self-canonical, no robots meta); PR #29 diff (merge 9da9dcd) changed systems-library/index.html on 2026-11-17 while sitemap.xml kept lastmod 2026-11-08.",
+      "evidence_source_and_window": "Authenticated WAT GSC URL Inspection collected 2026-11-24 (systems-library: URL is unknown to Google, no lastCrawlTime, no sitemap association); live workflow fetch 2026-11-24T18:31Z (HTTP 200 first hop, self-canonical, no robots meta); PR #29 diff (merge 9da9dcd) changed systems-library/index.html on 2026-11-17 while sitemap.xml kept lastmod 2026-11-08.; PR #34 merged 2026-11-25T09:24Z (merge 4b3f90c). Interim GSC URL Inspection 2026-11-30 (not the measure_on result): systems-library moved from \"URL is unknown to Google\" to \"Discovered - currently not indexed\" with sitemap association, still no lastCrawlTime. Correlation only, not proof that the lastmod change caused it.",
       "baseline": {
         "systems_library_coverage": "URL is unknown to Google",
         "last_crawl_time": null,
