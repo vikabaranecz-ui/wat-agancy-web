@@ -291,5 +291,11 @@ jobs:
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file issue.md
           fi
 
+      - name: Mark the run as failed when the analysis could not run
+        if: always() && needs.analyse.outputs.ready != 'true'
+        run: |
+          echo "::error title=WAT weekly SEO blocked::No analysis was made. Search Console or the Claude key failed; see the Gate step in the analyse job."
+          exit 1
+
       # WAT Telegram delivery is owned by the established ISOPROTECH bridge.
       # Do not fail this report job because its own repo lacks duplicate bot secrets.
