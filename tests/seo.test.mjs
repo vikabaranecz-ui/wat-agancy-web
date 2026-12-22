@@ -12,6 +12,7 @@ const read = (p) => readFileSync(path.join(ROOT, p), 'utf8');
 const CANONICAL_HOST = 'https://www.watagencybelgium.be';
 
 const PAGES = [
+  { file: 'sectoren/bouwbedrijven/index.html', canonical: `${CANONICAL_HOST}/sectoren/bouwbedrijven/` },
   { file: 'index.html', canonical: `${CANONICAL_HOST}/` },
   { file: 'en/index.html', canonical: `${CANONICAL_HOST}/en/` },
   { file: 'systems-library/index.html', canonical: `${CANONICAL_HOST}/systems-library/` },
@@ -82,7 +83,7 @@ test('sitemap.xml lists exactly the live pages, on the canonical www host, with 
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
   const expectedLocs = PAGES.map((p) => p.canonical);
-  assert.deepEqual(locs.sort(), expectedLocs.sort(), 'sitemap.xml should list exactly the 4 live canonical URLs, nothing else');
+  assert.deepEqual(locs.sort(), expectedLocs.sort(), 'sitemap.xml should list exactly the live canonical URLs, nothing else');
 
   assert.match(xml, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
   for (const loc of locs) {
@@ -131,4 +132,14 @@ test('homepage intent and crawlable internal links survive the language migratio
   const ledger=JSON.parse(read('seo/change_ledger.json'));
   assert.ok(ledger.entries.find(e=>e.id==='2026-11-17-pr29-nl-be-root-architecture'));
   assert.ok(ledger.entries.find(e=>e.id==='2026-11-17-pr29-internal-case-discovery'));
+});
+
+
+test('construction landing page has crawlable navigation and a clear contact route', () => {
+  const page=read('sectoren/bouwbedrijven/index.html');
+  assert.match(page, /<html lang="nl-BE">/);
+  assert.match(page, /href="\/#contact"/);
+  assert.match(page, /href="\/work\/isoprotech\.html"/);
+  assert.match(page, /href="\/work\/reno-rangers\.html"/);
+  assert.ok(read('index.html').includes('href="/sectoren/bouwbedrijven/"'));
 });

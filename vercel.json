@@ -49,6 +49,11 @@
       "source": "/web/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/sectoren/bouwbedrijven/index.html",
+      "destination": "/sectoren/bouwbedrijven/",
+      "permanent": true
     }
   ]
 }
